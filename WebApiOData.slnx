@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/1-Api/">
+    <Project Path="WebApiOData/WebApiOData.csproj" />
+  </Folder>
+  <Folder Name="/2-Domain/">
+    <Project Path="Domain/Domain.csproj" />
+  </Folder>
+  <Folder Name="/3-Infra/">
+    <Project Path="Infra/Infra.csproj" />
+  </Folder>
+</Solution>

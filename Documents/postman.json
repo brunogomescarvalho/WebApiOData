@@ -1,0 +1,154 @@
+{
+  "info": {
+    "name": "OData - Customers Orders Products",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Coleção de exemplos OData usando $filter, $orderby, $select, $expand e $count"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://localhost:7144/odata"
+    }
+  ],
+  "item": [
+    {
+      "name": "Customers",
+      "item": [
+        {
+          "name": "Get all customers",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/Customers"
+          }
+        },
+        {
+          "name": "Get customer by id",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/Customers({{customerId}})"
+          }
+        },
+        {
+          "name": "Customers - filter by name",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/Customers?$filter=contains(Name,'John')"
+          }
+        },
+        {
+          "name": "Customers - order by name",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/Customers?$orderby=Name asc"
+          }
+        },
+        {
+          "name": "Customers with Orders",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/Customers?$expand=Orders"
+          }
+        },
+        {
+          "name": "Customers with Orders and Products",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/Customers?$expand=Orders($expand=Products)"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Products",
+      "item": [
+        {
+          "name": "Get all products",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/Products"
+          }
+        },
+        {
+          "name": "Products - price between values",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/Products?$filter=Price ge 50 and Price le 500"
+          }
+        },
+        {
+          "name": "Products - order by price desc",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/Products?$orderby=Price desc"
+          }
+        },
+        {
+          "name": "Products - select fields",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/Products?$select=Name,Price"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Orders",
+      "item": [
+        {
+          "name": "Get all orders",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/Orders"
+          }
+        },
+        {
+          "name": "Orders - expand customer",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/Orders?$expand=Customer"
+          }
+        },
+        {
+          "name": "Orders - expand products",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/Orders?$expand=Products"
+          }
+        },
+        {
+          "name": "Orders - filter by date (from)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/Orders?$filter=OrderDate ge 2024-01-01"
+          }
+        },
+        {
+          "name": "Orders - total amount greater than",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/Orders?$filter=TotalAmount gt 500"
+          }
+        },
+        {
+          "name": "Orders - order by date desc",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/Orders?$orderby=OrderDate desc"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Metadata",
+      "item": [
+        {
+          "name": "OData Metadata",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/$metadata"
+          }
+        }
+      ]
+    }
+  ]
+}
