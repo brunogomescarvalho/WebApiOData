@@ -2,7 +2,7 @@
   "info": {
     "name": "OData - Customers Orders Products",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "description": "Coleção de exemplos OData usando $filter, $orderby, $select, $expand e $count"
+    "description": "Coleï¿½ï¿½o de exemplos OData usando $filter, $orderby, $select, $expand e $count"
   },
   "variable": [
     {
@@ -55,6 +55,20 @@
             "method": "GET",
             "url": "{{baseUrl}}/Customers?$expand=Orders($expand=Products)"
           }
+        },
+        {
+          "name": "Customers - pagination (top 2)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/Customers?$top=2"
+          }
+        },
+        {
+          "name": "Customers - pagination (page 2)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/Customers?$top=5&$skip=5"
+          }
         }
       ]
     },
@@ -101,6 +115,7 @@
             "url": "{{baseUrl}}/Orders"
           }
         },
+
         {
           "name": "Orders - expand customer",
           "request": {

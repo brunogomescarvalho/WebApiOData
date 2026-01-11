@@ -8,7 +8,8 @@ namespace WebApiOData.Extensions
     {
         public static void AddSqliteConfiguration(this IServiceCollection services)
         {
-            var connection = new SqliteConnection("DataSource=:memory:");
+            var connection = new SqliteConnection("DataSource=app.db");
+
             connection.Open();
 
             services.AddDbContext<AppDbContext>(options =>

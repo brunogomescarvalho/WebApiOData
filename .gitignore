@@ -265,6 +265,7 @@ ServiceFabricBackup/
 *.mdf
 *.ldf
 *.ndf
+app.db
 
 # Business Intelligence projects
 *.rdl.data
